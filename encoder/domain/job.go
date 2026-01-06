@@ -8,11 +8,11 @@ import (
 )
 
 type Job struct {
-	ID               string    `json:"id" valid:"uuidv4,required"`
+	ID               string    `json:"job_id" valid:"uuidv4,required" gorm:"primary_key;type:uuid"`
 	OutputBucketPath string    `json:"output_bucket_path" valid:"notnull"`
 	Status           string    `json:"status" valid:"notnull"`
 	Video            *Video    `json:"video" valid:"-"`
-	VideoID          string    `json:"video_id" valid:"-"`
+	VideoID          string    `json:"-" valid:"-" gorm:"column:video_id;type:uuid;not null"`
 	Error            string    `json:"error" valid:"-"`
 	CreatedAt        time.Time `json:"created_at" valid:"-"`
 	UpdatedAt        time.Time `json:"updated_at" valid:"-"`
